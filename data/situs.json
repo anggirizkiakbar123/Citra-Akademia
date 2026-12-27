@@ -1,0 +1,11 @@
+{
+  "nama": "Citra Akademik",
+  "url": "",
+  "ojs": "http://localhost:8080/index.php",
+  "email": "",
+  "whatsapp": "",
+  "alamat": { "id": "", "en": "" },
+  "jam": { "id": "", "en": "" },
+  "media_sosial": { "Instagram": "", "Facebook": "", "YouTube": "", "LinkedIn": "" },
+  "tim": []
+}

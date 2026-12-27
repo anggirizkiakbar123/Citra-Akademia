@@ -1,0 +1,17 @@
+[
+  { "slug": "pendidikan", "contoh": true, "judul": { "id": "Jurnal Pendidikan", "en": "Journal of Education" }, "bidang": { "id": "Pendidikan", "en": "Education" }, "warna": "#0c4a4e", "pola": "busur",
+    "ringkas": { "id": "Pembelajaran, kurikulum, asesmen, dan pendidikan guru.", "en": "Teaching, curriculum, assessment and teacher education." },
+    "terbit": { "id": "2 kali setahun", "en": "Twice a year" }, "eissn": "", "url": "" },
+  { "slug": "teknologi", "contoh": true, "judul": { "id": "Jurnal Teknologi Terapan", "en": "Journal of Applied Technology" }, "bidang": { "id": "Sains & Teknologi", "en": "Science & Technology" }, "warna": "#27348b", "pola": "simpul",
+    "ringkas": { "id": "Rekayasa, sistem informasi, dan penerapan teknologi.", "en": "Engineering, information systems and technology in use." },
+    "terbit": { "id": "2 kali setahun", "en": "Twice a year" }, "eissn": "", "url": "" },
+  { "slug": "ekonomi", "contoh": true, "judul": { "id": "Jurnal Ekonomi dan Bisnis", "en": "Journal of Economics and Business" }, "bidang": { "id": "Sosial & Ekonomi", "en": "Social & Economics" }, "warna": "#a63a1e", "pola": "batang",
+    "ringkas": { "id": "Manajemen, akuntansi, kewirausahaan, dan ekonomi pembangunan.", "en": "Management, accounting, entrepreneurship and development economics." },
+    "terbit": { "id": "4 kali setahun", "en": "Four times a year" }, "eissn": "", "url": "" },
+  { "slug": "kesehatan", "contoh": true, "judul": { "id": "Jurnal Kesehatan Masyarakat", "en": "Journal of Community Health" }, "bidang": { "id": "Kesehatan", "en": "Health" }, "warna": "#7a2450", "pola": "titik",
+    "ringkas": { "id": "Epidemiologi, promosi kesehatan, gizi, dan keperawatan.", "en": "Epidemiology, health promotion, nutrition and nursing." },
+    "terbit": { "id": "2 kali setahun", "en": "Twice a year" }, "eissn": "", "url": "" },
+  { "slug": "pengabdian", "contoh": true, "judul": { "id": "Jurnal Pengabdian Masyarakat", "en": "Journal of Community Service" }, "bidang": { "id": "Sosial & Ekonomi", "en": "Social & Economics" }, "warna": "#3f5a14", "pola": "gelombang",
+    "ringkas": { "id": "Hasil program pengabdian dan pemberdayaan masyarakat.", "en": "Results of community service and empowerment programmes." },
+    "terbit": { "id": "2 kali setahun", "en": "Twice a year" }, "eissn": "", "url": "" }
+]

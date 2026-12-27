@@ -1,0 +1,20 @@
+# OJS lokal berisi password, database, dan naskah. Hanya skrip penyalanya yang boleh masuk.
+/ojs/*
+!/ojs/mulai-ojs.command
+
+# Hasil build, dibuat ulang dengan: node build.mjs
+/situs/
+
+# Berkas rahasia dan cadangan
+*RAHASIA*
+.env*
+config.inc.php
+*.sql
+*.sql.gz
+*.pem
+*.key
+*.log
+
+.DS_Store
+.claude/
+node_modules/

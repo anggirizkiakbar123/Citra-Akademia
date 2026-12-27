@@ -1,0 +1,6 @@
+[
+  { "contoh": true, "judul": { "id": "Metodologi Penelitian", "en": "Research Methodology" }, "penulis": "Nama Penulis", "tahun": "2026", "jenis": { "id": "Buku ajar", "en": "Textbook" }, "warna": "#27348b", "pola": "batang", "isbn": "", "url": "" },
+  { "contoh": true, "judul": { "id": "Pesisir dan Perubahan Iklim", "en": "Coasts and Climate Change" }, "penulis": "Nama Penulis", "tahun": "2026", "jenis": { "id": "Monograf", "en": "Monograph" }, "warna": "#0c4a4e", "pola": "gelombang", "isbn": "", "url": "" },
+  { "contoh": true, "judul": { "id": "Pengantar Sistem Informasi", "en": "Introduction to Information Systems" }, "penulis": "Nama Penulis", "tahun": "2026", "jenis": { "id": "Buku ajar", "en": "Textbook" }, "warna": "#a63a1e", "pola": "simpul", "isbn": "", "url": "" },
+  { "contoh": true, "judul": { "id": "Dinamika Pendidikan Daerah", "en": "Regional Education in Motion" }, "penulis": "Nama Editor", "tahun": "2026", "jenis": { "id": "Bunga rampai", "en": "Edited volume" }, "warna": "#7a2450", "pola": "busur", "isbn": "", "url": "" }
+]
