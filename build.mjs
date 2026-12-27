@@ -6,7 +6,11 @@ import { fileURLToPath } from 'node:url';
 const akar = dirname(fileURLToPath(import.meta.url));
 const baca = f => JSON.parse(readFileSync(join(akar, 'data', f), 'utf8'));
 const S = baca('situs.json'), J = baca('jurnal.json'), B = baca('buku.json'), A = baca('artikel.json');
-const keluar = join(akar, 'situs');
+const keluar = join(akar, process.env.KELUAR || 'situs');
+S.url ||= process.env.SITUS_URL || '';
+// Versi publik: abaikan OJS yang masih di localhost
+if (process.env.PUBLIK && S.ojs?.includes('localhost')) S.ojs = '';
+const adaContoh = [...J, ...B].some(x => x.contoh);
 const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Alamat jurnal di OJS: pakai `url` jurnal bila diisi, kalau tidak gabungan `ojs` dan slug
 const ojs = j => (j.url || (S.ojs ? S.ojs.replace(/\/$/, '') + '/' + j.slug : '')).replace(/\/$/, '');
@@ -38,7 +42,7 @@ const T = {
     profH: 'Penerbit untuk karya akademik', prof: ['Citra Akademik membantu dosen, peneliti, dan mahasiswa menerbitkan hasil kerjanya dalam bentuk jurnal, buku, dan prosiding.', 'Penulis tahu di tahap mana naskahnya berada, apa yang perlu diperbaiki, dan siapa yang bisa dihubungi.'],
     nilH: 'Cara kami bekerja', nil: [['Penelaahan yang jujur', 'Naskah dinilai dari isinya. Keputusan disampaikan bersama alasannya.'], ['Akses terbuka', 'Artikel jurnal dapat dibaca siapa saja tanpa berlangganan.'], ['Etika publikasi', 'Plagiarisme, data rekaan, dan pengiriman ganda tidak kami terima.']], timH: 'Tim',
     kontH: 'Hubungi kami', kontP: 'Isi formulir ini. Pesan akan terbuka di WhatsApp atau email Anda untuk dikirim.', nama: 'Nama lengkap', email: 'Email', afil: 'Institusi', perlu: 'Keperluan', pesan: 'Pesan', pesanH: 'Sebutkan judul naskah dan bidangnya bila ada.', lain: 'Pertanyaan lain',
-    viaWa: 'Kirim lewat WhatsApp', viaEm: 'Kirim lewat email', noKon: 'Nomor WhatsApp dan email belum diisi di data/situs.json, jadi formulir ini belum bisa mengirim pesan.', alamat: 'Alamat', jam: 'Jam layanan', kembali: 'Kembali ke artikel', hal: 'Halaman',
+    viaWa: 'Kirim lewat WhatsApp', viaEm: 'Kirim lewat email', noKon: 'Kontak kami sedang disiapkan, jadi formulir ini belum bisa mengirim pesan.', alamat: 'Alamat', jam: 'Jam layanan', kembali: 'Kembali ke artikel', hal: 'Halaman',
   },
   en: {
     nav: { profil: 'About', layanan: 'Services', jurnal: 'Journals', buku: 'Books', artikel: 'Articles' }, kontak: 'Contact', kirim: 'Submit a manuscript', menu: 'Menu', lompat: 'Skip to content',
@@ -53,7 +57,7 @@ const T = {
     profH: 'A publisher for academic work', prof: ['Citra Akademik helps lecturers, researchers and students publish their work as journals, books and proceedings.', 'Authors know which stage their manuscript is at, what needs fixing and whom to contact.'],
     nilH: 'How we work', nil: [['Honest review', 'Manuscripts are judged on their content. Every decision comes with its reasons.'], ['Open access', 'Anyone can read our journal articles without a subscription.'], ['Publication ethics', 'We do not accept plagiarism, fabricated data or duplicate submission.']], timH: 'Team',
     kontH: 'Contact us', kontP: 'Fill in this form. Your message will open in WhatsApp or your email app, ready to send.', nama: 'Full name', email: 'Email', afil: 'Institution', perlu: 'Subject', pesan: 'Message', pesanH: 'Include the manuscript title and field if you have one.', lain: 'Another question',
-    viaWa: 'Send via WhatsApp', viaEm: 'Send via email', noKon: 'No WhatsApp number or email is set in data/situs.json, so this form cannot send messages yet.', alamat: 'Address', jam: 'Service hours', kembali: 'Back to articles', hal: 'Pages',
+    viaWa: 'Send via WhatsApp', viaEm: 'Send via email', noKon: 'Our contact details are being set up, so this form cannot send messages yet.', alamat: 'Address', jam: 'Service hours', kembali: 'Back to articles', hal: 'Pages',
   },
 };
 
@@ -107,7 +111,7 @@ function buat(l) {
 <meta name="description" content="${e(d)}">
 <meta property="og:title" content="${e(h || S.nama)}">
 <meta property="og:description" content="${e(d)}">
-${S.url ? `<link rel="canonical" href="${e(abs(l))}"><link rel="alternate" hreflang="id" href="${e(abs('id'))}"><link rel="alternate" hreflang="en" href="${e(abs('en'))}">` : ''}
+${adaContoh ? '<meta name="robots" content="noindex">' : ''}${S.url ? `<link rel="canonical" href="${e(abs(l))}"><link rel="alternate" hreflang="id" href="${e(abs('id'))}"><link rel="alternate" hreflang="en" href="${e(abs('en'))}">` : ''}
 <link rel="icon" href="@@/aset/ikon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">

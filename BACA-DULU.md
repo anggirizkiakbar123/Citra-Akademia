@@ -20,3 +20,7 @@ Jangan mengedit `situs/` langsung. Isinya dibuat ulang setiap kali `build.mjs` d
 - Klik jurnal di website langsung membuka jurnal itu di OJS. Alamatnya gabungan `ojs` di `data/situs.json` dan `slug` jurnal, jadi `slug` harus sama dengan path jurnal di OJS.
 - Jurnal di OJS lain: isi `url` jurnal itu di `data/jurnal.json` (butuh OJS 3.4 ke atas).
 - Setelah OJS tayang, ganti `ojs` di `data/situs.json` dengan alamat aslinya, misalnya `https://jurnal.domain.id/index.php`, lalu jalankan `node build.mjs`.
+
+# Website online (GitHub Pages)
+
+Setiap push ke `main` menerbitkan ulang https://anggirizkiakbar123.github.io/Citra-Akademia/ secara otomatis. Selama `ojs` masih `localhost`, klik jurnal di sana membuka halaman info. Selama masih ada data `"contoh": true`, situs diberi tanda `noindex` supaya tidak masuk Google.
