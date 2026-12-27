@@ -1,5 +1,8 @@
 document.documentElement.classList.add('js');
 
+// Sembunyikan index.html dari alamat
+if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+
 const tombolMenu = document.querySelector('.menu'), nav = document.getElementById('nav');
 tombolMenu.addEventListener('click', () => {
   tombolMenu.setAttribute('aria-expanded', nav.classList.toggle('buka'));

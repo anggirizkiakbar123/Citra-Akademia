@@ -5,7 +5,7 @@ Isi situs ada di `data/`. Hasil jadinya ada di `situs/`, dan folder itulah yang 
 1. Isi `data/situs.json`: `url`, `email`, `whatsapp`, alamat, jam layanan, media sosial, dan `tim` (contoh: `{ "nama": "...", "peran": { "id": "Editor", "en": "Editor" } }`).
 2. Ganti isi `data/jurnal.json` dan `data/buku.json`. Hapus baris `"contoh": true` pada data asli supaya label "Contoh" hilang. Isi `url` dengan alamat OJS atau halaman buku.
 3. Tambah tulisan di `data/artikel.json`.
-4. Jalankan `node build.mjs`, lalu buka `situs/index.html`.
+4. Jalankan `node build.mjs`, lalu `python3 -m http.server 8000 --bind 127.0.0.1 --directory situs`, dan buka http://localhost:8000. Membuka berkasnya langsung dari Finder tidak bisa, karena alamatnya tanpa `.html`.
 
 Pilihan `pola` sampul: `busur`, `gelombang`, `batang`, `titik`, `simpul`. Warna bebas lewat `warna`.
 

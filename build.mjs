@@ -12,12 +12,17 @@ const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&
 const ojs = j => (j.url || (S.ojs ? S.ojs.replace(/\/$/, '') + '/' + j.slug : '')).replace(/\/$/, '');
 const wa = S.whatsapp.replace(/\D/g, '').replace(/^0/, '62');
 
-// Nama berkas per bahasa
+// Alamat halaman per bahasa: /jurnal/, /en/journals/, dst.
 const F = {
-  beranda: ['index', 'index'], profil: ['profil', 'about'], layanan: ['layanan', 'services'],
+  beranda: ['', ''], profil: ['profil', 'about'], layanan: ['layanan', 'services'],
   jurnal: ['jurnal', 'journals'], buku: ['buku', 'books'], artikel: ['artikel', 'articles'], kontak: ['kontak', 'contact'],
 };
-const berkas = (k, l, slug) => F[k][l === 'id' ? 0 : 1] + (slug ? '-' + slug : '') + '.html';
+const alamat = (k, l, slug) => [l === 'en' && 'en', F[k][l === 'id' ? 0 : 1], slug?.[l] ?? slug].filter(Boolean).map(x => x + '/').join('');
+// Tautan internal ditulis '@@/...', lalu diganti jalur relatif sesuai kedalaman halaman
+const tulis = (jalur, html) => {
+  mkdirSync(join(keluar, jalur), { recursive: true });
+  writeFileSync(join(keluar, jalur, 'index.html'), html.replaceAll('@@/', '../'.repeat(jalur.split('/').length - 1) || './'));
+};
 
 const T = {
   id: {
@@ -74,7 +79,7 @@ const POLA = {
 };
 
 function buat(l) {
-  const t = T[l], p = l === 'en' ? '../' : '', link = (k, s) => berkas(k, l, s);
+  const t = T[l], link = (k, s) => '@@/' + alamat(k, l, s);
   const sampul = (x, bawah) => `<span class="sampul" style="--w:${e(x.warna)}" aria-hidden="true"><svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3">${POLA[x.pola] ?? POLA.busur}</svg><b>${e(x.judul[l])}</b><small>${e(bawah)}</small></span>`;
   const tanda = x => x.contoh ? `<span class="tanda">${t.contoh}</span>` : '';
   const kartuJ = j => `<li class="kartu" data-kat="${e(j.bidang[l])}" data-teks="${e([j.judul[l], j.ringkas[l], j.bidang[l]].join(' ').toLowerCase())}"><a href="${ojs(j) ? e(ojs(j)) + '/' + l : link('jurnal', j.slug)}">${sampul(j, S.nama)}<h3>${e(j.judul[l])}</h3></a><p>${e(j.ringkas[l])}</p><p class="meta">${e(j.terbit[l])}${tanda(j)}</p></li>`;
@@ -89,8 +94,8 @@ function buat(l) {
   const katalog = (d, k, cari, kartu) => `<section class="lebar bagian katalog">${saring(d, k, cari)}<ul class="rak">${d.map(kartu).join('')}</ul><p class="kosong" role="status" hidden>${t.kosong}</p></section>`;
 
   const halaman = (k, slug, { h, d = t.desk, isi }) => {
-    const l2 = l === 'id' ? 'en' : 'id', lain = (l === 'id' ? 'en/' : '../') + berkas(k, l2, slug);
-    const abs = x => S.url.replace(/\/$/, '') + '/' + (x === 'en' ? 'en/' : '') + berkas(k, x, slug);
+    const l2 = l === 'id' ? 'en' : 'id', lain = '@@/' + alamat(k, l2, slug);
+    const abs = x => S.url.replace(/\/$/, '') + '/' + alamat(k, x, slug);
     const nav = Object.entries(t.nav).map(([n, x]) => `<a href="${link(n)}"${n === k ? ' aria-current="page"' : ''}>${x}</a>`).join('');
     const sos = Object.entries(S.media_sosial).filter(([, u]) => u);
     const html = `<!doctype html>
@@ -103,17 +108,17 @@ function buat(l) {
 <meta property="og:title" content="${e(h || S.nama)}">
 <meta property="og:description" content="${e(d)}">
 ${S.url ? `<link rel="canonical" href="${e(abs(l))}"><link rel="alternate" hreflang="id" href="${e(abs('id'))}"><link rel="alternate" hreflang="en" href="${e(abs('en'))}">` : ''}
-<link rel="icon" href="${p}aset/ikon.svg" type="image/svg+xml">
+<link rel="icon" href="@@/aset/ikon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="${p}aset/gaya.css">
+<link rel="stylesheet" href="@@/aset/gaya.css">
 </head>
 <body>
 <a class="lompat" href="#isi">${t.lompat}</a>
 <header class="atas"><div class="lebar">
-<a class="merek" href="${link('beranda')}"><img src="${p}aset/ikon.svg" alt="" width="34" height="34">${e(S.nama)}</a>
+<a class="merek" href="${link('beranda')}"><img src="@@/aset/ikon.svg" alt="" width="34" height="34">${e(S.nama)}</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t.menu}</button>
-<nav id="nav">${nav}<span class="bhs">${[['id', 'Bahasa Indonesia'], ['en', 'English']].map(([x, n]) => `<a href="${x === l ? link(k, slug) : lain}" lang="${x}" hreflang="${x}" title="${n}"${x === l ? ' aria-current="true"' : ''}><img src="${p}aset/bendera-${x}.svg" alt="${n}" width="30" height="20"></a>`).join('')}</span><a class="tombol kecil" href="${link('kontak')}"${k === 'kontak' ? ' aria-current="page"' : ''}>${t.kirim}</a></nav>
+<nav id="nav">${nav}<span class="bhs">${[['id', 'Bahasa Indonesia'], ['en', 'English']].map(([x, n]) => `<a href="${x === l ? link(k, slug) : lain}" lang="${x}" hreflang="${x}" title="${n}"${x === l ? ' aria-current="true"' : ''}><img src="@@/aset/bendera-${x}.svg" alt="${n}" width="30" height="20"></a>`).join('')}</span><a class="tombol kecil" href="${link('kontak')}"${k === 'kontak' ? ' aria-current="page"' : ''}>${t.kirim}</a></nav>
 </div></header>
 <main id="isi">${isi}</main>
 <footer><div class="lebar">
@@ -122,11 +127,11 @@ ${S.url ? `<link rel="canonical" href="${e(abs(l))}"><link rel="alternate" hrefl
 <div>${[S.alamat[l] && `<p>${e(S.alamat[l])}</p>`, S.email && `<p><a href="mailto:${e(S.email)}">${e(S.email)}</a></p>`, wa && `<p><a href="https://wa.me/${wa}">WhatsApp +${wa}</a></p>`, ...sos.map(([n, u]) => `<p><a href="${e(u)}">${e(n)}</a></p>`)].filter(Boolean).join('')}</div>
 <p class="hak">© ${new Date().getFullYear()} ${e(S.nama)}</p>
 </div></footer>
-<script src="${p}aset/skrip.js" defer></script>
+<script src="@@/aset/skrip.js" defer></script>
 </body>
 </html>
 `;
-    writeFileSync(join(keluar, l === 'en' ? 'en' : '', link(k, slug)), html);
+    tulis(alamat(k, l, slug), html);
     peta.push(abs(l));
   };
 
@@ -148,7 +153,7 @@ ${S.tim.length ? `<section class="lebar bagian"><h2>${t.timH}</h2><ul class="lay
 
   halaman('jurnal', '', { h: t.nav.jurnal, d: t.jurP, isi: kepala(t.nav.jurnal, t.jurP) + katalog(J, 'bidang', t.cariJ, kartuJ) + ajak });
   // Jurnal yang sudah ada di OJS: halamannya hanya mengalihkan ke OJS
-  for (const j of J.filter(ojs)) writeFileSync(join(keluar, l === 'en' ? 'en' : '', link('jurnal', j.slug)), `<!doctype html><html lang="${l}"><meta charset="utf-8"><title>${e(j.judul[l])}</title><meta http-equiv="refresh" content="0; url=${e(ojs(j))}/${l}"><a href="${e(ojs(j))}/${l}">${e(j.judul[l])}</a></html>\n`);
+  for (const j of J.filter(ojs)) tulis(alamat('jurnal', l, j.slug), `<!doctype html><html lang="${l}"><meta charset="utf-8"><title>${e(j.judul[l])}</title><meta http-equiv="refresh" content="0; url=${e(ojs(j))}/${l}"><a href="${e(ojs(j))}/${l}">${e(j.judul[l])}</a></html>\n`);
   for (const j of J.filter(j => !ojs(j))) halaman('jurnal', j.slug, { h: j.judul[l], d: j.ringkas[l], isi: `<article class="lebar rincianJ">${sampul(j, S.nama)}<div><p class="meta"><a href="${link('jurnal')}">${t.semuaJ}</a>${tanda(j)}</p><h1>${e(j.judul[l])}</h1><h2>${t.cakup}</h2><p class="lead">${e(j.ringkas[l])}</p>
 <dl><dt>${t.bidang}</dt><dd>${e(j.bidang[l])}</dd><dt>${t.terbit}</dt><dd>${e(j.terbit[l])}</dd><dt>${t.issn}</dt><dd>${e(j.eissn) || t.belum}</dd></dl>
 <p class="aksi"><a class="tombol" href="${link('kontak')}?perlu=jurnal&amp;judul=${encodeURIComponent(j.judul[l])}">${t.kirimJ}</a></p></div></article>` });
