@@ -21,6 +21,6 @@ Jangan mengedit `situs/` langsung. Isinya dibuat ulang setiap kali `build.mjs` d
 - Jurnal di OJS lain: isi `url` jurnal itu di `data/jurnal.json` (butuh OJS 3.4 ke atas).
 - Setelah OJS tayang, ganti `ojs` di `data/situs.json` dengan alamat aslinya, misalnya `https://jurnal.domain.id/index.php`, lalu jalankan `node build.mjs`.
 
-# Website online (GitHub Pages)
+# Website online (Vercel)
 
-Setiap push ke `main` menerbitkan ulang https://anggirizkiakbar123.github.io/Citra-Akademia/ secara otomatis. Selama `ojs` masih `localhost`, klik jurnal di sana membuka halaman info. Selama masih ada data `"contoh": true`, situs diberi tanda `noindex` supaya tidak masuk Google.
+Alamatnya https://citra-akademik.vercel.app, proyek `citra-akademik` di Vercel. Pengaturan build ada di `vercel.json`. Setelah proyek itu tersambung ke repo GitHub (Settings > Git di Vercel), setiap push ke `main` menerbitkan ulang website secara otomatis. Selama `ojs` masih `localhost`, klik jurnal di sana membuka halaman info. Selama masih ada data `"contoh": true`, situs diberi tanda `noindex` supaya tidak masuk Google.

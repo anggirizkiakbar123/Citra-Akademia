@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "PUBLIK=1 SITUS_URL=https://$VERCEL_PROJECT_PRODUCTION_URL node build.mjs",
+  "outputDirectory": "situs",
+  "trailingSlash": true
+}
