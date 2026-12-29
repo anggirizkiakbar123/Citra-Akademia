@@ -34,8 +34,8 @@ if (katalog) {
 const form = document.getElementById('form');
 if (form) {
   const q = new URLSearchParams(location.search);
-  const pilihan = [...form.perlu.options].find(o => o.dataset.k && o.dataset.k === q.get('perlu'));
-  if (pilihan) pilihan.selected = true;
+  const pilihan = [...form.perlu].find(o => o.dataset.k && o.dataset.k === q.get('perlu'));
+  if (pilihan) pilihan.checked = true;
   if (q.get('judul')) form.pesan.value = q.get('judul') + '\n\n';
   form.addEventListener('submit', ev => {
     ev.preventDefault();

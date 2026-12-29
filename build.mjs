@@ -1,11 +1,14 @@
 // Membangun situs dari data/*.json ke folder situs/. Jalankan: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const akar = dirname(fileURLToPath(import.meta.url));
 const baca = f => JSON.parse(readFileSync(join(akar, 'data', f), 'utf8'));
 const S = baca('situs.json'), J = baca('jurnal.json'), B = baca('buku.json'), A = baca('artikel.json');
+// Sidik isi berkas di alamat CSS/JS, supaya browser tidak memakai cache lama setelah berkas berubah
+const versi = f => createHash('sha256').update(readFileSync(join(akar, 'aset', f))).digest('hex').slice(0, 8);
 const keluar = join(akar, process.env.KELUAR || 'situs');
 S.url ||= process.env.SITUS_URL || '';
 // Versi publik: abaikan OJS yang masih di localhost
@@ -115,7 +118,7 @@ ${adaContoh ? '<meta name="robots" content="noindex">' : ''}${S.url ? `<link rel
 <link rel="icon" href="@@/aset/ikon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="@@/aset/gaya.css">
+<link rel="stylesheet" href="@@/aset/gaya.css?v=${versi('gaya.css')}">
 </head>
 <body>
 <a class="lompat" href="#isi">${t.lompat}</a>
@@ -131,7 +134,7 @@ ${adaContoh ? '<meta name="robots" content="noindex">' : ''}${S.url ? `<link rel
 <div>${[S.alamat[l] && `<p>${e(S.alamat[l])}</p>`, S.email && `<p><a href="mailto:${e(S.email)}">${e(S.email)}</a></p>`, wa && `<p><a href="https://wa.me/${wa}">WhatsApp +${wa}</a></p>`, ...sos.map(([n, u]) => `<p><a href="${e(u)}">${e(n)}</a></p>`)].filter(Boolean).join('')}</div>
 <p class="hak">© ${new Date().getFullYear()} ${e(S.nama)}</p>
 </div></footer>
-<script src="@@/aset/skrip.js" defer></script>
+<script src="@@/aset/skrip.js?v=${versi('skrip.js')}" defer></script>
 </body>
 </html>
 `;
@@ -168,17 +171,20 @@ ${S.tim.length ? `<section class="lebar bagian"><h2>${t.timH}</h2><ul class="lay
   for (const a of A) halaman('artikel', a.slug, { h: a.judul[l], d: a.ringkas[l], isi: `<article class="lebar baca"><h1>${e(a.judul[l])}</h1><time datetime="${a.tanggal}">${tgl(a.tanggal)}</time><div class="prosa">${a.isi[l].map(x => `<p>${e(x)}</p>`).join('')}</div><a class="tautan" href="${link('artikel')}">${t.kembali}</a></article>` });
 
   const adaKontak = wa || S.email;
-  halaman('kontak', '', { h: t.kontak, d: t.ctaP, isi: `${kepala(t.kontH, adaKontak ? t.kontP : '')}<section class="lebar bagian kontak">
+  const rincian = [[t.email, S.email, 'mailto:' + S.email], ['WhatsApp', wa && '+' + wa, 'https://wa.me/' + wa], [t.alamat, S.alamat[l]], [t.jam, S.jam[l]]].filter(x => x[1]);
+  halaman('kontak', '', { h: t.kontak, d: t.ctaP, isi: `<section class="kontak"><div class="lebar">
+<div class="sapa"><h1>${t.kontH}</h1><p class="lead">${adaKontak ? t.kontP : t.ctaP}</p>
+${rincian.length ? `<dl>${rincian.map(([a, b, u]) => `<div><dt>${a}</dt><dd>${u ? `<a href="${e(u)}">${e(b)}</a>` : e(b)}</dd></div>`).join('')}</dl>` : ''}
+<h2>${t.alurH}</h2><ol>${ALUR[l].map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol></div>
 <form id="form" data-wa="${wa}" data-email="${e(S.email)}">
 ${adaKontak ? '' : `<p class="info">${t.noKon}</p>`}
+<fieldset class="penuh"><legend>${t.perlu}</legend><div class="pilih">${[...LAYANAN.map(x => [x.k, x[l][0]]), ['', t.lain]].map(([k, n], i) => `<label><input type="radio" name="perlu" value="${e(n)}" data-k="${k}"${i ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div></fieldset>
 <label>${t.nama}<input name="nama" autocomplete="name" required></label>
 <label>${t.email}<input name="email" type="email" autocomplete="email" required></label>
-<label>${t.afil}<input name="institusi" autocomplete="organization"></label>
-<label>${t.perlu}<select name="perlu">${LAYANAN.map(x => `<option data-k="${x.k}">${x[l][0]}</option>`).join('')}<option>${t.lain}</option></select></label>
-<label class="penuh">${t.pesan}<small>${t.pesanH}</small><textarea name="pesan" rows="6" required></textarea></label>
+<label class="penuh">${t.afil}<input name="institusi" autocomplete="organization"></label>
+<label class="penuh">${t.pesan}<small>${t.pesanH}</small><textarea name="pesan" rows="5" required></textarea></label>
 <p class="aksi penuh">${wa ? `<button class="tombol" value="wa">${t.viaWa}</button>` : ''}${S.email ? `<button class="tombol${wa ? ' garis' : ''}" value="email">${t.viaEm}</button>` : ''}${adaKontak ? '' : `<button class="tombol" disabled>${t.kirim}</button>`}</p>
-</form>
-<dl>${[[t.email, S.email], ['WhatsApp', wa && '+' + wa], [t.alamat, S.alamat[l]], [t.jam, S.jam[l]]].filter(x => x[1]).map(([a, b]) => `<dt>${a}</dt><dd>${e(b)}</dd>`).join('')}</dl></section>` });
+</form></div></section>` });
 }
 
 rmSync(keluar, { recursive: true, force: true });
