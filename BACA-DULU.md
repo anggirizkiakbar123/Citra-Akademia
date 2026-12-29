@@ -23,4 +23,4 @@ Jangan mengedit `situs/` langsung. Isinya dibuat ulang setiap kali `build.mjs` d
 
 # Website online (Vercel)
 
-Alamatnya https://citra-akademik.vercel.app, proyek `citra-akademik` di Vercel. Pengaturan build ada di `vercel.json`. Setelah proyek itu tersambung ke repo GitHub (Settings > Git di Vercel), setiap push ke `main` menerbitkan ulang website secara otomatis. Selama `ojs` masih `localhost`, klik jurnal di sana membuka halaman info. Selama masih ada data `"contoh": true`, situs diberi tanda `noindex` supaya tidak masuk Google.
+Alamatnya https://citra-akademik.vercel.app, proyek `citra-akademik` di Vercel. Pengaturan build ada di `vercel.json`. Proyek itu tersambung ke repo GitHub, jadi setiap push ke `main` menerbitkan ulang website secara otomatis. Selama `ojs` masih `localhost`, klik jurnal di sana membuka halaman info. Selama masih ada data `"contoh": true`, situs diberi tanda `noindex` supaya tidak masuk Google.
